@@ -11,7 +11,7 @@ module full_adder(
     output logic s,cout
 );
 assign s=a^b^cin;
-assign c=(a&b)|(cin&(a^b));
+assign cout=(a&b)|(cin&(a^b));
 endmodule
 
 module _5bit_kogge(

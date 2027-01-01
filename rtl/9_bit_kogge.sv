@@ -1,6 +1,7 @@
 module _9bit_kogge(
-    input [8:0] a,b,
-    output [9:0] sum
+    input logic [8:0] a,b,
+    input logic cin,
+    output logic [9:0] sum
 );
 logic [8:0]g,p;   //generate and propagate signals for each bit individually
 always_comb begin
@@ -31,11 +32,14 @@ assign g70=g74|(g30&p74); assign g81=g85|(g41&p85);
 
 assign p40=p41&p10; assign p50=p52&p10; assign p60=p63&p20; assign p70=p74&p30; assign p81=p85&p41;
 
-logic g80,p90; assign g80=g81|(g10&p81); assign p80=p81&p10;
-logic [9:0] c_final; assign c_final={g80,g70,g60,g50,g40,g30,g20,g10,g[0],0};
+logic g80,p80; assign g80=g81|(g10&p81); assign p80=p81&p10;
+logic [9:0] c_final; 
+assign c_final[9]=g80|(p80&cin); assign c_final[8]=g70|(p70&cin); assign c_final[7]=g60|(p60&cin);
+assign c_final[6]=g50|(p50&cin); assign c_final[5]=g40|(p40&cin); assign c_final[4]=g30|(p30&cin);
+assign c_final[3]=g20|(p20&cin); assign c_final[2]=g10|(p10&cin); assign c_final[1]=g[0]|(p[0]&cin); assign c_final[0]=cin;
 always_comb begin
     for (int i=0;i<9;i++) begin
-        sum[i]=p[i]^c[i];
+        sum[i]=p[i]^c_final[i];
     end
     sum[9]=c_final[9];
 end
